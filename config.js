@@ -9,15 +9,9 @@
    ========================================================= */
 window.TSS = {
   PEOPLE: [
-    {name:"Aarav", aka:[], photo:""},
-    {name:"Diya",  aka:[], photo:""},
-    {name:"Kabir", aka:[], photo:""},
-    {name:"Meera", aka:[], photo:""},
-    {name:"Rohan", aka:[], photo:""},
-    {name:"Anaya", aka:[], photo:""},
-    {name:"Vihaan",aka:[], photo:""},
-    {name:"Isha",  aka:[], photo:""},
-    {name:"Arjun", aka:[], photo:""},
+    {name:"Akash", aka:[], photo:"faces/akash.jpg"},
+    {name:"Aman",  aka:[], photo:"faces/aman.jpg"},
+    {name:"Hina",  aka:[], photo:"faces/hina.jpg"},
   ],
   SEED: 251226,
   EXCHANGE: {month:12, day:25}, // gift exchange day, for the countdown

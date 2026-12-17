@@ -36,6 +36,8 @@ button{font:inherit;cursor:pointer;border:0}
 @keyframes fly{from{transform:translate(-260px,40px)}to{transform:translate(1500px,-60px)}}
 .ornaments{position:relative;z-index:3;display:flex;justify-content:center;gap:clamp(2px,1.2vw,14px);width:100%;max-width:900px;padding:0 6px;height:clamp(150px,26vh,220px)}
 .orn{position:relative;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite;flex:0 1 auto}
+.ornaments.few .ball{width:clamp(66px,17vw,108px);height:clamp(66px,17vw,108px)}
+.ornaments.few{gap:clamp(18px,6vw,48px)}
 .orn i{display:block;width:2px;background:linear-gradient(var(--gold),#b8892a)}
 .orn .cap{width:14px;height:8px;background:var(--gold);border-radius:3px 3px 0 0;margin-bottom:-2px;position:relative;z-index:1}
 .orn .ball{width:clamp(40px,9.5vw,74px);height:clamp(40px,9.5vw,74px);border-radius:50%;padding:3px;background:conic-gradient(from 20deg,var(--gold),#fff3c4,var(--gold),#c58f22,var(--gold));box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 24px rgba(246,196,83,.25)}
@@ -180,7 +182,7 @@ input:focus{border-color:var(--gold);outline:none}
   <div class="hero">
     <div class="kicker">Ho ho ho! It's that time of the year</div>
     <h1 id="title" aria-label="Tutu Secret Santa"></h1>
-    <p class="sub">Nine names. One magical draw. Nobody gets themselves, and every name goes to exactly one Santa.</p>
+    <p class="sub"><span id="nnames">Nine</span> names. One magical draw. Nobody gets themselves, and every name goes to exactly one Santa.</p>
     <div class="count" id="count"></div><br><div class="budget" id="budget"></div><br>
     <button class="cta" id="start">Enter Santa's workshop</button>
   </div>
@@ -318,6 +320,7 @@ document.getElementById("houses").innerHTML=[[420,628],[540,618],[1000,612]].map
   `<g transform="translate(${x} ${y})"><rect x="0" y="-40" width="60" height="44" fill="#5a2a22"/><path d="M-8 -38 L30 -70 L68 -38Z" fill="#fff"/><rect x="10" y="-30" width="14" height="14" fill="#ffd36b"><animate attributeName="opacity" values="1;.7;1" dur="${2+Math.random()*2}s" repeatCount="indefinite"/></rect><rect x="36" y="-30" width="14" height="14" fill="#ffd36b"/><rect x="24" y="-12" width="12" height="16" fill="#2b1a12"/></g>`).join("");
 
 const orns=document.getElementById("orns");
+if(PEOPLE.length<=5) orns.classList.add("few");
 orns.innerHTML=PEOPLE.map((p,i)=>`<div class="orn" style="animation-delay:${-i*.45}s;animation-duration:${3+i%3*.5}s"><i style="height:${18+(i%3)*30}px"></i><div class="cap"></div><div class="ball" style="--s:60px">${avatar(i)}</div><b>${esc(p.name)}</b></div>`).join("");
 
 const title="Tutu Secret Santa";
@@ -325,6 +328,7 @@ document.getElementById("title").innerHTML=title.split(" ").map((w,wi)=>`<span s
 
 const now=new Date(); let ex=new Date(now.getFullYear(),EXCHANGE.month-1,EXCHANGE.day); if(ex-now< -864e5) ex=new Date(now.getFullYear()+1,EXCHANGE.month-1,EXCHANGE.day);
 const days=Math.ceil((ex-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+document.getElementById("nnames").textContent=["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve"][PEOPLE.length]??PEOPLE.length;
 document.getElementById("budget").textContent=`Gift budget: up to ${BUDGET}`;
 document.getElementById("count").textContent = days>1?`${days} sleeps till Christmas`:days===1?"Christmas is tomorrow!":"It's Christmas!";
 
