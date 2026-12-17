@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutu Secret Santa — who has revealed</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#164a3b,#0b2a22 45%,#071a16);color:#fdfaf3;font:17px/1.5 'Fredoka',system-ui,sans-serif;padding:32px 16px}
+main{max-width:520px;margin:0 auto}
+h1{font:700 clamp(38px,9vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;margin:0 0 4px}
+p{color:#dbe8e1;margin:0 0 20px}
+.big{font:700 44px/1 'Mountains of Christmas',Georgia,serif;color:#f6c453}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:10px 0 24px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#d7263d,#f6c453);transition:width .6s}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.07)}
+li.y{background:rgba(246,196,83,.16)}
+li span{font-weight:600}
+li small{font-size:14px;color:#dbe8e1;text-align:right}
+li.y small{color:#f6c453}
+.err{color:#ffb3bd}
+</style>
+</head>
+<body>
+<main>
+  <h1>Who has revealed?</h1>
+  <p>Only shows who has opened their gift and when. Nobody's match is stored anywhere.</p>
+  <div class="big" id="n">…</div>
+  <div class="bar"><i id="bar" style="width:0"></i></div>
+  <ul id="list"></ul>
+  <p class="err" id="err"></p>
+</main>
+<script src="config.js"></script>
+<script src="db.js"></script>
+<script>
+{
+  const {PEOPLE}=window.TSS;
+  const key=s=>(s||"").normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z]/g,"");
+  const list=document.getElementById("list");
+  const render=rows=>{
+    const by=new Map(rows.map(r=>[r.id,r]));
+    const done=PEOPLE.filter(p=>by.has(key(p.name))).length;
+    document.getElementById("n").textContent=`${done} of ${PEOPLE.length}`;
+    document.getElementById("bar").style.width=(done/PEOPLE.length*100)+"%";
+    list.replaceChildren(...PEOPLE.map(p=>{
+      const r=by.get(key(p.name)), li=document.createElement("li"), a=document.createElement("span"), b=document.createElement("small");
+      a.textContent=p.name;
+      const t=r?.at?.toDate?.();
+      b.textContent=r?(t?"Revealed "+t.toLocaleString([], {day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"Revealed"):"Not yet";
+      li.className=r?"y":""; li.append(a,b); return li;
+    }));
+  };
+  render([]);
+  if(!SantaDB.on) document.getElementById("err").textContent="Firebase isn't set up yet: add FIREBASE_CONFIG in config.js.";
+  else SantaDB.watch(render,()=>{document.getElementById("err").textContent="Can't reach Firebase right now.";})
+    .catch(()=>{document.getElementById("err").textContent="Can't reach Firebase right now.";});
+}
+</script>
+</body>
+</html>
